@@ -16,7 +16,7 @@ select * from Employees;
 delete from Departments where DepartmentID=4;
 
 -- Activity2
-create table AuditLog (AuditID int ,EmployeeID int,OldDepartmentID int,NewDepartmentID int, ChangeDate timestamp);
+create table AuditLog (AuditID int auto_increment primary key ,EmployeeID int,OldDepartmentID int,NewDepartmentID int, ChangeDate timestamp);
 
 Delimiter $$
 create Trigger auditing_dep_changes 
@@ -24,8 +24,8 @@ after update
 on Employees 
 for each row
 Begin
-insert into AuditLog(AuditID,EmployeeID,OldDepartmentID,NEWDepartmentID,changeDate)
-values (null,OLD.EmployeeID,OLD.DepartmentID,NEW.DepartmentID,NOW());
+insert into AuditLog(EmployeeID,OldDepartmentID,NEWDepartmentID,changeDate)
+values (OLD.EmployeeID,OLD.DepartmentID,NEW.DepartmentID,NOW());
 END $$
 Delimiter ;
 
